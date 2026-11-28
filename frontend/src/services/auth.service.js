@@ -1,0 +1,15 @@
+import api, { unwrap } from './api'
+
+export const register = (body) => unwrap(api.post('/auth/register', body))
+export const login = (body) => unwrap(api.post('/auth/login', body))
+export const logout = () => unwrap(api.post('/auth/logout'))
+export const logoutAll = () => unwrap(api.post('/auth/logout-all'))
+export const me = () => unwrap(api.get('/auth/me'))
+export const updateMe = (body) => unwrap(api.patch('/auth/me', body))
+export const verifyEmail = (token) => unwrap(api.post('/auth/verify-email', { token }))
+export const resendVerification = (email) => unwrap(api.post('/auth/resend-verification', { email }))
+export const forgotPassword = (email) => unwrap(api.post('/auth/forgot-password', { email }))
+export const resetPassword = (body) => unwrap(api.post('/auth/reset-password', body))
+export const changePassword = (body) => unwrap(api.post('/auth/change-password', body))
+export const getInvite = (token) => unwrap(api.get(`/auth/invite/${token}`))
+export const acceptInvite = (body) => unwrap(api.post('/auth/accept-invite', body))
